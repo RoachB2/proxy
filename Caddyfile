@@ -1,0 +1,42 @@
+{
+    servers {
+        protocols h1 h2
+    }
+}
+
+{$PANEL_DOMAIN} {
+    reverse_proxy 127.0.0.1:2052
+}
+
+{$SUB_DOMAIN} {
+    header X-Content-Type-Options nosniff
+    handle {$SUB_PATH}* {
+        header Cache-Control "no-store"
+        reverse_proxy 127.0.0.1:2096
+    }
+    handle {
+        respond 404
+    }
+}
+
+{$DIRECT_DOMAIN} {
+    handle {$XHTTP_PATH}* {
+        reverse_proxy h2c://127.0.0.1:18447
+    }
+    @ws {
+        path {$WS_PATH}
+        header Upgrade websocket
+    }
+    handle @ws {
+        reverse_proxy 127.0.0.1:18448
+    }
+    handle {
+        root * /srv
+        file_server
+    }
+}
+
+
+komodo.skuffok.ru {
+    reverse_proxy 127.0.0.1:9120
+}
