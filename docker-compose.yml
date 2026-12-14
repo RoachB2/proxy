@@ -1,6 +1,13 @@
 services:
   caddy:
-    image: caddy:2-alpine
+    image: ${CADDY_IMAGE}
+    environment:
+      PANEL_DOMAIN: ${PANEL_DOMAIN}
+      SUB_DOMAIN: ${SUB_DOMAIN}
+      DIRECT_DOMAIN: ${DIRECT_DOMAIN}
+      SUB_PATH: ${SUB_PATH}
+      WS_PATH: ${WS_PATH}
+      XHTTP_PATH: ${XHTTP_PATH}
     restart: unless-stopped
     network_mode: host
     volumes:
