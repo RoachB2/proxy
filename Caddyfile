@@ -40,3 +40,7 @@
 komodo.skuffok.ru {
     reverse_proxy 127.0.0.1:9120
 }
+
+app.skuffok.ru {
+    reverse_proxy 127.0.0.1:8000
+}
