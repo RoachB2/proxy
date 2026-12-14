@@ -9,6 +9,9 @@ services:
       WS_PATH: ${WS_PATH}
       XHTTP_PATH: ${XHTTP_PATH}
     restart: unless-stopped
+    ports:
+      - "80:80/tcp"
+      - "443:443/tcp"
     networks:
       - proxy
     volumes:
