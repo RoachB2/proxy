@@ -1,5 +1,8 @@
 services:
   caddy:
+    volumes:
+      - /opt/vpn-stack/Caddyfile:/etc/caddy/Caddyfile:ro
+      - /opt/vpn-stack/site:/srv:ro
     image: ${CADDY_IMAGE}
     environment:
       PANEL_DOMAIN: ${PANEL_DOMAIN}
