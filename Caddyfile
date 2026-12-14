@@ -5,7 +5,7 @@
 }
 
 {$PANEL_DOMAIN} {
-    reverse_proxy 3xui_app:2053
+    reverse_proxy vpn-panel:2053
 }
 
 {$SUB_DOMAIN} {
@@ -13,7 +13,7 @@
 
     handle {$SUB_PATH}* {
         header Cache-Control "no-store"
-        reverse_proxy 3xui_app:2096
+        reverse_proxy vpn-panel:2096
     }
 
     handle {
@@ -23,7 +23,7 @@
 
 {$DIRECT_DOMAIN} {
     handle {$XHTTP_PATH}* {
-        reverse_proxy h2c://3xui_app:18447
+        reverse_proxy h2c://vpn-panel:18447
     }
 
     @ws {
