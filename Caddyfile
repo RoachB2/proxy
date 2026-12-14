@@ -5,7 +5,7 @@
 }
 
 {$PANEL_DOMAIN} {
-    reverse_proxy vpn-panel:2053
+    reverse_proxy vpn-panel:2052
 }
 
 {$SUB_DOMAIN} {
