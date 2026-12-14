@@ -1,8 +1,5 @@
 services:
   caddy:
-    volumes:
-      - /opt/vpn-stack/Caddyfile:/etc/caddy/Caddyfile:ro
-      - /opt/vpn-stack/site:/srv:ro
     image: ${CADDY_IMAGE}
     environment:
       PANEL_DOMAIN: ${PANEL_DOMAIN}
@@ -14,7 +11,7 @@ services:
     restart: unless-stopped
     network_mode: host
     volumes:
-      - /opt/caddy:/etc/caddy:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
     logging:
