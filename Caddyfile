@@ -32,8 +32,7 @@
     }
 
     handle @ws {
-        reverse_proxy 3xui_app
-:18448
+        reverse_proxy vpn-panel:18448
     }
 
     handle {
