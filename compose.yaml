@@ -2,12 +2,7 @@ services:
   caddy:
     image: ${CADDY_IMAGE}
     environment:
-      PANEL_DOMAIN: ${PANEL_DOMAIN}
-      SUB_DOMAIN: ${SUB_DOMAIN}
-      DIRECT_DOMAIN: ${DIRECT_DOMAIN}
-      SUB_PATH: ${SUB_PATH}
-      WS_PATH: ${WS_PATH}
-      XHTTP_PATH: ${XHTTP_PATH}
+      TG_BOT: ${TG_BOT:?Set TG_BOT}
     restart: unless-stopped
     ports:
       - "80:80/tcp"
