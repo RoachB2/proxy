@@ -4,43 +4,6 @@
     }
 }
 
-{$PANEL_DOMAIN} {
-    reverse_proxy {$PANEL}
-}
-
-{$SUB_DOMAIN} {
-    header X-Content-Type-Options nosniff
-
-    handle {$SUB_PATH}* {
-        header Cache-Control "no-store"
-        reverse_proxy {$SUBS}
-    }
-
-    handle {
-        respond 404
-    }
-}
-
-{$DIRECT_DOMAIN} {
-    handle {$XHTTP_PATH}* {
-        reverse_proxy h2c://vpn-panel:18447
-    }
-
-    @ws {
-        path {$WS_PATH}
-        header Upgrade websocket
-    }
-
-    handle @ws {
-        reverse_proxy {$WS}
-    }
-
-    handle {
-        root * /srv
-        file_server
-    }
-}
-
 app.skuffok.ru {
     reverse_proxy {$TG_BOT}
 }
