@@ -5,7 +5,7 @@
 }
 
 {$PANEL_DOMAIN} {
-    reverse_proxy vpn-panel:2052
+    reverse_proxy {$PANEL}
 }
 
 {$SUB_DOMAIN} {
@@ -13,7 +13,7 @@
 
     handle {$SUB_PATH}* {
         header Cache-Control "no-store"
-        reverse_proxy vpn-panel:2096
+        reverse_proxy {$SUBS}
     }
 
     handle {
@@ -32,7 +32,7 @@
     }
 
     handle @ws {
-        reverse_proxy vpn-panel:18448
+        reverse_proxy {$WS}
     }
 
     handle {
@@ -41,10 +41,6 @@
     }
 }
 
-komodo.skuffok.ru {
-    reverse_proxy komodo-core:9120
-}
-
 app.skuffok.ru {
-    reverse_proxy tgbot-app:8000
+    reverse_proxy {$TG_BOT}
 }
