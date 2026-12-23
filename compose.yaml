@@ -9,6 +9,7 @@ services:
       - "443:443/tcp"
     networks:
       - proxy
+      - lungate
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -22,6 +23,9 @@ networks:
   proxy:
     name: proxy
     driver: bridge
+  lungate:
+    name: lungate-go_default
+    external: true
 
 volumes:
   caddy_data:

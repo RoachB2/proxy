@@ -1,7 +1,12 @@
 # Общий прокси
 
-Caddy обслуживает `app.skuffok.ru` и передаёт запросы на `TG_BOT`.
+Caddy обслуживает `app.skuffok.ru` и передаёт запросы на `TG_BOT`, а также
+`lungate.org` и проксирует его на frontend-стек LunGate
+(`lungate-frontend-web-1:8080`) через внешнюю сеть `lungate-go_default`.
 Панели VPN и подписки обслуживаются собственными стеками.
+
+Перед деплоем этого стека подними backend-стек LunGate: он создаёт сеть
+`lungate-go_default`, к которой подключается Caddy.
 
 ## Настройка
 

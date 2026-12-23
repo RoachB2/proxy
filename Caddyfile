@@ -7,3 +7,13 @@
 app.skuffok.ru {
     reverse_proxy {$TG_BOT}
 }
+
+lungate.org {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000"
+        X-Content-Type-Options "nosniff"
+        -Server
+    }
+    reverse_proxy lungate-frontend-web-1:8080
+}
