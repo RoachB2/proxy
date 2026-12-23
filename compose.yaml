@@ -10,6 +10,7 @@ services:
     networks:
       - proxy
       - lungate
+      - lungatebot
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
@@ -25,6 +26,9 @@ networks:
     driver: bridge
   lungate:
     name: lungate-go_default
+    external: true
+  lungatebot:
+    name: lungatebot_default
     external: true
 
 volumes:
