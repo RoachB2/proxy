@@ -17,3 +17,40 @@ lungate.org {
     }
     reverse_proxy lungate-frontend-web-1:8080
 }
+
+panel2.skuffok.ru {
+    reverse_proxy vpn-panel:2053
+}
+
+sub2.skuffok.ru {
+    header X-Content-Type-Options nosniff
+
+    handle /sub-f758d2c073dd5d2045e3fc5a33df30e9/* {
+        header Cache-Control "no-store"
+        reverse_proxy vpn-panel:2096
+    }
+
+    handle {
+        respond 404
+    }
+}
+
+direct2.skuffok.ru {
+    handle /http-c5122f626944208aa21a831579e73e3f6/* {
+        reverse_proxy h2c://vpn-panel:18447
+    }
+
+    @ws {
+        path /ws-66684c75f1c94a341f3d9ed9677c5306
+        header Upgrade websocket
+    }
+
+    handle @ws {
+        reverse_proxy vpn-panel:18448
+    }
+
+    handle {
+        root * /srv
+        file_server
+    }
+}

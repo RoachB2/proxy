@@ -13,6 +13,7 @@ services:
       - lungatebot
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./site:/srv:ro
       - caddy_data:/data
       - caddy_config:/config
     logging:
