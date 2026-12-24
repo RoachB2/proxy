@@ -18,11 +18,11 @@ lungate.org {
     reverse_proxy lungate-frontend-web-1:8080
 }
 
-panel2.skuffok.ru {
+panel1.skuffok.ru {
     reverse_proxy vpn-panel:2053
 }
 
-sub2.skuffok.ru {
+sub.skuffok.ru {
     header X-Content-Type-Options nosniff
 
     handle /sub-f758d2c073dd5d2045e3fc5a33df30e9/* {
@@ -35,7 +35,7 @@ sub2.skuffok.ru {
     }
 }
 
-direct2.skuffok.ru {
+direct.skuffok.ru {
     handle /http-c5122f626944208aa21a831579e73e3f6/* {
         reverse_proxy h2c://vpn-panel:18447
     }
